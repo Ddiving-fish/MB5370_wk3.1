@@ -41,6 +41,22 @@ execute:
 
 This project focuses on the improving plot. The dataset from PlotDigitizer.
 
+# Original figure
+
+![Annual indices of mortality of (a) northern and (b) southern resident killer whales and (c) abundance of Chinook salmon, 1979–2003. Deviations from an annual index value of 1 (a,b) indicate higher or lower than expected mortality rates. Annual abundance indices for Chinook salmon (c) reflect departures from the average abundance over the entire time series. ](images/rsbl20090468f01.jpg)
+
+# About figure
+
+The original figure shows temporal changes in two killer whale population mortality and Chinook salmon abundance. Both resident killer whale populations experienced mortality increases during the late 1990s, coinciding with reduced Chinook salmon abundance. The observed pattern suggests that prey availability may be an important factor influencing resident killer whale survival.
+
+## Figure limitation
+
+- The mortality indices of northern and southern resident killer whales are displayed in separate panels, making it hard for direct comparisons.
+
+- Bar chart cannot show two population in one panel.
+
+- All three panels use the same grey colour scheme, providing little visual differentiation.
+
 ```{r}
 #library
 library(tidyverse)
