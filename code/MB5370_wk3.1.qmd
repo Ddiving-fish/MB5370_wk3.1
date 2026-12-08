@@ -1,0 +1,90 @@
+---
+title: "MB5370_wk3.1"
+editor: source
+
+# Output Config
+format: 
+  # HTML Output
+  html:
+    theme: cosmo          # Modern Bootstrap theme with clean typography
+    highlight-style: a11y # High-contrast syntax highlighting for code
+    toc: true             # Includes a Table of Contents
+    toc-depth: 3          # Captures down to sub-subsections (e.g., 3.1.1)
+    toc-location: left    # Pins TOC to left sidebar so it doesn't block main page
+    toc-title: "Contents" # Custom title for the TOC sidebar
+    number-sections: true # Numbers sections automatically (e.g., 1, 1.1, 2)
+    code-fold: true       # Collapses code blocks by default under a dropdown
+    code-summary: "Show code" # Label text on collapsed code blocks
+    code-tools: true      # Adds global code menu (Show/Hide All Code) at top right
+    code-copy: true       # Adds a one-click copy button to code blocks
+    embed-resources: true # Bundles images/CSS into a single stand-alone HTML file
+    df-print: paged       # Formats data frames into interactive paged tables
+    fig-height: 5         # Default plot height in inches
+    fig-width: 8          # Default plot width in inches
+    #fig-responsive: true # Scales figures smoothly across screen sizes
+    smooth-scroll: true   # Enables smooth scrolling when clicking TOC links
+    
+# Code Execution Defaults across all chunks
+execute:
+  echo: true              # Display source code alongside outputs
+  eval: true              # Execute the code in the chunk
+  include: true           # Include the chunk in the final rendered document
+  warning: false          # Suppress warning messages in final rendered document
+  message: false          # Suppress package/function load messages in rendered output
+  knitr:
+    opts_chunk: 
+      comment: "#>"       # Clean output prefix for console printed output
+      dev: "cairo_pdf"    # Uses high-quality Cairo device for crisp vector graphics in PDF
+---
+
+# Introduction
+
+This project focuses on the improving plot. The dataset from PlotDigitizer.
+
+```{r}
+#library
+library(tidyverse)
+library(readxl)
+
+#Housekeeping
+rm(list = ls())
+#put data
+index <- read_csv("../data/mortality_orcal.csv")
+#draw 2 whale figures, with 2 plot lines
+whale <- index |>
+  ggplot(aes(x = year)) +
+  geom_line(aes(y = mortality_northern, colour = "Northern residents")) +
+  geom_line(aes(y = mortality_southern, colour = "Southern residents")) +
+  geom_point(aes(y = mortality_northern, colour = "Northern residents")) +
+  geom_point(aes(y = mortality_southern, colour = "Southern residents")) +
+  geom_hline(yintercept = 1, linetype = "dashed") +
+  theme_minimal() +
+  theme(legend.position = "bottom") +
+  labs(
+    x = "Year",
+    y = "Orca mortality index",
+    colour = NULL
+  )
+
+whale
+#draw chinook salmon abudance 
+chinook <- index |>
+  ggplot(aes(x = year, y = abudance)) +
+  geom_line(colour = "darkgreen") +
+  geom_point(colour = "darkgreen") +
+  geom_hline(yintercept = 1, linetype = "dashed") +
+  theme_minimal() +
+  labs(
+    x = "Year",
+    y = "Salmon abundance index"
+  )
+
+chinook
+
+library(grid)
+#put 2 figures together
+grid.newpage()
+pushViewport(viewport(layout = grid.layout(2, 1)))
+print(whale, vp = viewport(layout.pos.row = 1))
+print(chinook, vp = viewport(layout.pos.row = 2))
+```
